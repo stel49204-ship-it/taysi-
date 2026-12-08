@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taysi — официальный профиль</title>
+<style>
+:root{
+  --bg:#070707; --card:#121212; --card2:#181818; --line:#2a2a2a;
+  --text:#f2f2f2; --muted:#9a9a9a;
+  --yellow:#FFD84D; --pink:#FF5C9E; --ok:#4ade80;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:18px}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,7,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:1.6rem;font-weight:800;color:var(--yellow);letter-spacing:.5px;cursor:pointer}
+.tab{background:none;border:none;color:var(--muted);font-size:1.05rem;font-weight:600;padding:10px 16px;border-radius:12px;cursor:pointer}
+.tab:hover{color:var(--text)}
+.tab.active{color:#111;background:var(--yellow)}
+.nav-sp{flex:1}
+.lockbtn{background:var(--card2);border:1px solid var(--line);border-radius:12px;font-size:1.25rem;padding:8px 16px;cursor:pointer;color:var(--text)}
+.lockbtn:hover{border-color:var(--yellow)}
+/* ===== SECTIONS ===== */
+.section{display:none;padding:34px 0 60px}
+.section.active{display:block}
+h1{font-size:2.9rem;line-height:1.15;font-weight:800}
+h2{font-size:2.1rem;font-weight:800;margin-bottom:22px}
+.tag{color:var(--pink);font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px}
+.muted{color:var(--muted)}
+/* ===== PROFILE ===== */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:16px 30px;border-radius:14px;font-size:1.1rem;font-weight:700;cursor:pointer;border:none;text-decoration:none;text-align:center}
+.btn-y{background:var(--yellow);color:#111}
+.btn-p{background:var(--pink);color:#fff}
+.btn-g{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.1)}
+.profile-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 28px;text-align:center;position:relative}
+.avatar{width:170px;height:170px;border-radius:50%;background:var(--yellow);color:#111;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800;margin:0 auto 20px;border:5px solid #fff;box-shadow:0 0 40px rgba(255,216,77,.25)}
+.pname{font-size:2.6rem;font-weight:800}
+.puser{color:var(--yellow);font-size:1.2rem;font-weight:600;font-family:monospace;margin:6px 0 10px}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--ok);font-weight:600;font-size:1.05rem;margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.since{color:var(--muted);font-size:1rem;margin-bottom:20px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.badge{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.95rem;font-weight:600}
+.badge b{color:var(--yellow)}
+/* ===== SKINS ===== */
+.skinzone{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:18px}
+.skin{position:relative;width:84px;height:150px}
+.skin .head{position:absolute;top:0;left:18px;width:48px;height:48px;background:#f5f0e6;border-radius:4px}
+.male .face:before,.female .face:before{content:"";position:absolute;top:14px;left:10px;width:6px;height:9px;background:#222;border-radius:50%;box-shadow:22px 0 #222}
+.male .smile{position:absolute;top:28px;left:16px;width:18px;height:9px;border:2.5px solid #222;border-top:none;border-radius:0 0 12px 12px}
+.hair-m{position:absolute;top:-8px;left:12px;width:60px;height:26px;background:#8a4b1f;border-radius:10px 14px 6px 6px}
+.hair-m:before{content:"";position:absolute;top:14px;left:-4px;width:14px;height:30px;background:#8a4b1f;border-radius:8px;transform:rotate(-14deg)}
+.hair-m:after{content:"";position:absolute;top:16px;right:-2px;width:14px;height:26px;background:#8a4b1f;border-radius:8px;transform:rotate(12deg)}
+.bun{position:absolute;top:-16px;left:12px;width:26px;height:18px;background:#a85a24;border-radius:10px;transform:rotate(-6deg)}
+.hair-f{position:absolute;top:-6px;left:14px;width:58px;height:24px;background:#a85a24;border-radius:12px 12px 8px 8px}
+.hair-f:before{content:"";position:absolute;top:16px;left:-2px;width:14px;height:34px;background:#a85a24;border-radius:8px;transform:rotate(-10deg)}
+.hair-f:after{content:"";position:absolute;top:18px;right:0px;width:13px;height:30px;background:#a85a24;border-radius:8px;transform:rotate(10deg)}
+.body-m{position:absolute;top:48px;left:8px;width:68px;height:58px;background:#111;border-radius:6px}
+.body-m:before{content:"";position:absolute;top:0;left:22px;width:24px;height:58px;background:#1565c0}
+.body-m:after{content:"BMX";position:absolute;top:22px;left:20px;width:28px;font-size:8px;color:#0a3a7a;text-align:center;font-weight:700}
+.body-f{position:absolute;top:48px;left:8px;width:68px;height:58px;background:#2b5f8a;border-radius:6px}
+.body-f:before{content:"";position:absolute;top:0;left:22px;width:24px;height:58px;background:repeating-linear-gradient(0deg,#eee 0 4px,#ccc 4px 8px)}
+.arm{position:absolute;top:52px;width:16px;height:40px;background:#f5f0e6;border-radius:4px}
+.arm.l{left:-6px;transform:rotate(6deg)}
+.arm.r{right:-6px;transform:rotate(-6deg)}
+.legs{position:absolute;top:106px;left:10px;width:64px;height:44px}
+.legs .l{position:absolute;left:0;width:26px;height:44px;border-radius:4px}
+.legs .r{position:absolute;right:0;width:26px;height:44px;border-radius:4px}
+.male .legs .l,.male .legs .r{background:#1c1c1c}
+.female .legs .l,.female .legs .r{background:#6b2a33}
+.shoe{position:absolute;bottom:-6px;width:30px;height:10px;border-radius:5px}
+.male .shoe{background:#eee;border-bottom:3px solid #3f9142}
+.female .shoe{background:#111}
+.skin-label{position:absolute;bottom:-34px;left:-8px;right:-8px;font-size:.8rem;color:var(--muted);text-align:center}
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 10px;text-align:center}
+.stat .n{font-size:2.4rem;font-weight:800;color:var(--yellow)}
+.stat:nth-child(even) .n{color:var(--pink)}
+.stat .t{color:var(--muted);font-size:1rem;margin-top:6px}
+/* ===== REVIEWS ===== */
+.rev-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+.rev-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.stars{color:var(--yellow);font-size:1.15rem;letter-spacing:2px}
+.chip{background:rgba(74,222,128,.12);color:var(--ok);border:1px solid rgba(74,222,128,.35);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600}
+.rev-date{margin-left:auto;color:var(--muted);font-size:.95rem}
+.rev-text{font-size:1.1rem;line-height:1.55}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:26px}
+.pager button{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:12px 22px;border-radius:12px;font-size:1rem;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+/* ===== FORMS ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;margin-bottom:24px}
+input,textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px 16px;font-size:1.05rem;margin-bottom:14px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--yellow)}
+label{display:block;color:var(--muted);font-size:.95rem;margin-bottom:8px}
+.stars-pick{display:flex;gap:8px;font-size:2rem;cursor:pointer;margin-bottom:16px}
+.stars-pick span{color:#444}
+.stars-pick span.on{color:var(--yellow)}
+.ok-msg{color:var(--ok);font-weight:600;margin-top:10px}
+.err-msg{color:var(--pink);font-weight:600;margin-top:10px}
+.fake-note{background:rgba(255,92,158,.08);border:1px solid rgba(255,92,158,.4);color:var(--pink);border-radius:14px;padding:16px 20px;font-weight:600;margin-top:30px}
+/* ===== MODALS ===== */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px;max-width:460px;width:100%}
+.modal-box h3{font-size:1.5rem;margin-bottom:18px}
+/* ===== PANEL ===== */
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pending{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.pending .act{display:flex;gap:10px;margin-top:12px}
+.pending .act button{padding:10px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+.btn-ok{background:var(--ok);color:#111}
+.btn-no{background:var(--pink);color:#fff}
+small.mono{font-family:monospace;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted)}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .panel-grid{grid-template-columns:1fr}
+  .skinzone{display:none}
+  h1{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <span class="brand" onclick="showTab('profile')">Taysi</span>
+  <button class="tab active" data-t="profile" onclick="showTab('profile')">Профиль</button>
+  <button class="tab" data-t="reviews" onclick="showTab('reviews')">Отзывы</button>
+  <button class="tab" data-t="deal" onclick="showTab('deal')">Сделка</button>
+  <button class="tab" data-t="cabinet" onclick="showTab('cabinet')">Кабинет</button>
+  <button class="tab" data-t="panel" id="panelTab" style="display:none" onclick="showTab('panel')">Панель</button>
+  <span class="nav-sp"></span>
+  <button class="lockbtn" onclick="openLogin()" title="Панель владельца">🔒</button>
+</div></nav>
+
+<div class="wrap">
+<!-- PROFILE -->
+<section class="section active" id="s-profile">
+  <div class="hero">
+    <div>
+      <div class="tag">Официальный профиль</div>
+      <h1>Быстро.<br>Честно.<br>Без скама.</h1>
+      <p class="muted" style="font-size:1.15rem;margin-top:18px">Проверенный посредник. Более 500 успешных сделок и 405 пруфов — всё подтверждено. Работаю 24/7.</p>
+      <div class="hero-btns">
+        <a class="btn btn-y" href="https://t.me/kisvss" target="_blank">Связаться</a>
+        <button class="btn btn-p" onclick="showTab('deal')">Оставить отзыв</button>
+        <button class="btn btn-g" onclick="showTab('deal')">Сотрудничество</button>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="skinzone">
+        <div class="skin male">
+          <div class="hair-m"></div>
+          <div class="head"><span class="face"></span><span class="smile"></span></div>
+          <div class="body-m"></div>
+          <div class="arm l"></div><div class="arm r"></div>
+          <div class="legs"><span class="l"></span><span class="r"></span></div>
+          <div class="shoe" style="left:8px"></div><div class="shoe" style="right:8px"></div>
+          <div class="skin-label">аватар-скин</div>
+        </div>
+        <div class="avatar">Taysi</div>
+        <div class="skin female">
+          <div class="bun"></div>
+          <div class="hair-f"></div>
+          <div class="head"><span class="face"></span></div>
+          <div class="body-f"></div>
+          <div class="arm l"></div><div class="arm r"></div>
+          <div class="legs"><span class="l"></span><span class="r"></span></div>
+          <div class="shoe" style="left:8px"></div><div class="shoe" style="right:8px"></div>
+          <div class="skin-label">аватар-скин</div>
+        </div>
+      </div>
+      <div class="pname">Taysi</div>
+      <div class="puser">@kisvss</div>
+      <div class="status"><span class="dot"></span> в сети</div>
+      <div class="since">на площадке с 2023 года</div>
+      <div class="badges">
+        <span class="badge"><b id="bDeals">500+</b> сделок</span>
+        <span class="badge"><b id="bProofs">405+</b> пруфов</span>
+        <span class="badge"><b id="bRevCount">128</b> отзывов</span>
+        <span class="badge"><b id="bRating">4.9</b> ★</span>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n" id="nDeals">500+</div><div class="t">успешных сделок</div></div>
+    <div class="stat"><div class="n" id="nProofs">405+</div><div class="t">пруфов</div></div>
+    <div class="stat"><div class="n" id="nRevCount">128</div><div class="t">отзывов</div></div>
+    <div class="stat"><div class="n" id="nRating">4.9</div><div class="t">средняя оценка</div></div>
+  </div>
+  <div class="fake-note">⚠️ Это единственный официальный профиль. Остальные — фейки и скамеры.</div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="s-reviews">
+  <h2>Отзывы <span class="muted" id="revCounter"></span></h2>
+  <div id="revList"></div>
+  <div class="pager">
+    <button id="pgPrev" onclick="prevPage()">← Назад</button>
+    <span class="muted" id="pgInfo"></span>
+    <button id="pgNext" onclick="nextPage()">Вперёд →</button>
+  </div>
+</section>
+
+<!-- DEAL -->
+<section class="section" id="s-deal">
+  <h2>Сделка</h2>
+  <div class="card">
+    <h3 style="margin-bottom:16px">Оставить отзыв</h3>
+    <label>Отзыв будет опубликован анонимно, после проверки владельцем</label>
+    <div class="stars-pick" id="starPick"><span onclick="pickStar(1)">★</span><span onclick="pickStar(2)">★</span><span onclick="pickStar(3)">★</span><span onclick="pickStar(4)">★</span><span onclick="pickStar(5)">★</span></div>
+    <textarea id="revText" rows="4" placeholder="Ваш отзыв (без цен и названий предметов)"></textarea>
+    <button class="btn btn-y" onclick="submitReview()">Отправить на проверку</button>
+    <div id="revMsg"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:16px">Заявка на сотрудничество</h3>
+    <label>Ваш ник</label>
+    <input id="coopNick" placeholder="Ник на площадке">
+    <label>Что предлагаете</label>
+    <textarea id="coopText" rows="3" placeholder="Коротко о сотрудничестве"></textarea>
+    <button class="btn btn-p" onclick="submitCoop()">Отправить заявку</button>
+    <div id="coopMsg"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:12px">Связаться напрямую</h3>
+    <a class="btn btn-y" href="https://t.me/kisvss" target="_blank">Telegram: t.me/kisvss</a>
+  </div>
+</section>
+
+<!-- CABINET -->
+<section class="section" id="s-cabinet">
+  <h2>Личный кабинет</h2>
+  <div class="card">
+    <label>Введите ваш ник</label>
+    <input id="cabNick" placeholder="Ник на площадке">
+    <button class="btn btn-g" onclick="openCabinet()">Войти</button>
+    <div id="cabResult" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<!-- PANEL -->
+<section class="section" id="s-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <h2>Панель владельца</h2>
+    <button class="btn btn-g" onclick="logoutOwner()">Выйти из панели</button>
+  </div>
+  <div class="panel-grid">
+    <div class="card">
+      <h3 style="margin-bottom:14px">Отзывы на проверке</h3>
+      <div id="pendingList"><p class="muted">Новых отзывов нет.</p></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px">Заявки на сотрудничество</h3>
+      <div id="coopList"><p class="muted">Заявок нет.</p></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px">Цифры профиля</h3>
+      <label>Сделки (число)</label><input id="inDeals" type="number">
+      <label>Пруфы (число)</label><input id="inProofs" type="number">
+      <label>Отзывы (число)</label><input id="inRevCount" type="number">
+      <label>Рейтинг (от 1 до 5)</label><input id="inRating" type="text">
+      <button class="btn btn-y" onclick="saveStats()">Сохранить</button>
+      <div id="statsMsg"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px">Скрыть базовый отзыв</h3>
+      <label>Номер отзыва (1–128)</label>
+      <input id="hideNum" type="number" min="1" max="128">
+      <button class="btn btn-p" onclick="hideBase()">Скрыть</button>
+      <div id="hideMsg"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h3>Вход для владельца</h3>
+    <input id="pwInput" type="password" placeholder="Пароль" onkeydown="if(event.key==='Enter')tryLogin()">
+    <button class="btn btn-y" style="width:100%" onclick="tryLogin()">Войти</button>
+    <div id="loginMsg"></div>
+    <button class="btn btn-g" style="width:100%;margin-top:10px" onclick="closeLogin()">Отмена</button>
+  </div>
+</div>
+
+<footer>Taysi · официальный профиль · <a href="https://t.me/kisvss" style="color:var(--yellow)" target="_blank">t.me/kisvss</a></footer>
+
+<script>
+var BASE = [{"stars": 5, "text": "Всё прошло идеально, обмен занял пару минут. Рекомендую!", "date": "05.12.2026", "base": true}, {"stars": 5, "text": "Быстро и чётко, никаких задержек. Спасибо большое!", "date": "04.12.2026", "base": true}, {"stars": 5, "text": "Сделка прошла гладко, всё честно. Обращусь ещё.", "date": "25.11.2026", "base": true}, {"stars": 5, "text": "Очень доволен, всё оплатили сразу. Лучший!", "date": "24.11.2026", "base": true}, {"stars": 5, "text": "Всё супер, сделка за пять минут. Рекомендую.", "date": "22.11.2026", "base": true}, {"stars": 5, "text": "Отличная работа, всё четко и быстро. Спасибо!", "date": "21.11.2026", "base": true}, {"stars": 5, "text": "Всё прошло как надо, оплата пришла моментально.", "date": "15.11.2026", "base": true}, {"stars": 5, "text": "Честный и надёжный, обмен без проблем.", "date": "14.11.2026", "base": true}, {"stars": 5, "text": "Всё отлично, быстро разобрались с деталями. Спасибо!", "date": "13.11.2026", "base": true}, {"stars": 5, "text": "Сделка заняла меньше пяти минут. Очень доволен!", "date": "09.11.2026", "base": true}, {"stars": 5, "text": "Всё чётко, договорились и сразу закрыли сделку.", "date": "04.11.2026", "base": true}, {"stars": 5, "text": "Приятно иметь дело, всё честно и быстро.", "date": "02.11.2026", "base": true}, {"stars": 5, "text": "Моментальная оплата, всё как договаривались. Рекомендую!", "date": "01.11.2026", "base": true}, {"stars": 5, "text": "Сделка прошла без единой заминки. Супер!", "date": "29.10.2026", "base": true}, {"stars": 5, "text": "Всё хорошо, быстро и надёжно. Спасибо огромное!", "date": "28.10.2026", "base": true}, {"stars": 5, "text": "Лучший сервис, обмен занял пару минут. Всё супер!", "date": "24.10.2026", "base": true}, {"stars": 5, "text": "Всё по делу, ноль ожидания. Рекомендую.", "date": "22.10.2026", "base": true}, {"stars": 5, "text": "Всё чётко и по-дружески. Обращусь снова!", "date": "21.10.2026", "base": true}, {"stars": 5, "text": "Быстро, вежливо, честно. Что ещё нужно?", "date": "19.10.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта за пару минут, всё супер.", "date": "17.10.2026", "base": true}, {"stars": 5, "text": "Всё отлично, оплата мгновенная. Рекомендую всем!", "date": "16.10.2026", "base": true}, {"stars": 5, "text": "Ни разу не пожалел, всё прошло гладко. Спасибо!", "date": "11.10.2026", "base": true}, {"stars": 5, "text": "Всё чётко, вопрос решился за минуту. Супер!", "date": "05.10.2026", "base": true}, {"stars": 5, "text": "Отлично пообщались, сделка закрыта быстро.", "date": "04.10.2026", "base": true}, {"stars": 5, "text": "Всё супер, живое общение и моментальный обмен.", "date": "28.09.2026", "base": true}, {"stars": 5, "text": "Сделали всё быстро и аккуратно. Рекомендую!", "date": "27.09.2026", "base": true}, {"stars": 5, "text": "Всё прошло на высшем уровне. Спасибо большое!", "date": "25.09.2026", "base": true}, {"stars": 5, "text": "Честный подход, сделка за считанные минуты.", "date": "19.09.2026", "base": true}, {"stars": 5, "text": "Всё супер, оплата пришла сразу. Рекомендую.", "date": "17.09.2026", "base": true}, {"stars": 5, "text": "Прекрасный опыт, всё быстро и чётко. Спасибо!", "date": "15.09.2026", "base": true}, {"stars": 5, "text": "Всё идеально, ни минуты ожидания. Супер!", "date": "11.09.2026", "base": true}, {"stars": 5, "text": "Сделка заняла минут пять, всё чётко. Рекомендую.", "date": "01.09.2026", "base": true}, {"stars": 5, "text": "Всё супер, я доволен на все сто. Спасибо!", "date": "31.08.2026", "base": true}, {"stars": 5, "text": "Быстрый и честный, буду обращаться ещё.", "date": "28.08.2026", "base": true}, {"stars": 5, "text": "Всё прошло без проблем, оплата сразу. Супер!", "date": "22.08.2026", "base": true}, {"stars": 5, "text": "Отличный сервис, сделка за пару кликов. Рекомендую!", "date": "21.08.2026", "base": true}, {"stars": 5, "text": "Всё чётко, супер, оплата моментальная.", "date": "19.08.2026", "base": true}, {"stars": 5, "text": "Замечательно всё прошло, спасибо большое!", "date": "18.08.2026", "base": true}, {"stars": 5, "text": "Всё быстро и без обмана. Очень рекомендую.", "date": "17.08.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта за пять минут, всё супер.", "date": "15.08.2026", "base": true}, {"stars": 5, "text": "Прекрасно, всё честно и очень быстро.", "date": "13.08.2026", "base": true}, {"stars": 5, "text": "Всё супер, рекомендую этого проверенного человека.", "date": "12.08.2026", "base": true}, {"stars": 5, "text": "Сделка прошла моментально, я доволен.", "date": "10.08.2026", "base": true}, {"stars": 5, "text": "Всё чётко, без ожиданий и обмана. Супер!", "date": "04.08.2026", "base": true}, {"stars": 5, "text": "Отличный опыт, обмен за пару минут. Спасибо!", "date": "03.08.2026", "base": true}, {"stars": 5, "text": "Всё супер, оплата мгновенно, без задержек.", "date": "26.07.2026", "base": true}, {"stars": 5, "text": "Идеально, как и обещали. Рекомендую!", "date": "25.07.2026", "base": true}, {"stars": 5, "text": "Всё прошло быстро и супер, рекомендую.", "date": "24.07.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта чисто и быстро. Спасибо!", "date": "23.07.2026", "base": true}, {"stars": 5, "text": "Всё чётко, я доволен, буду обращаться снова.", "date": "22.07.2026", "base": true}, {"stars": 5, "text": "Класс, всё супер и моментально. Рекомендую!", "date": "20.07.2026", "base": true}, {"stars": 5, "text": "Всё отлично, без задержек и обмана. Супер.", "date": "19.07.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта за минуту, всё супер. Спасибо!", "date": "18.07.2026", "base": true}, {"stars": 5, "text": "Всё супер, реально быстрый и честный.", "date": "12.07.2026", "base": true}, {"stars": 5, "text": "Идеально, как всегда. Рекомендую!", "date": "10.07.2026", "base": true}, {"stars": 5, "text": "Всё чётко, быстро закрыли вопрос. Супер!", "date": "08.07.2026", "base": true}, {"stars": 5, "text": "Сделка прошла легко, оплата сразу. Спасибо!", "date": "30.06.2026", "base": true}, {"stars": 5, "text": "Всё супер, без проблем и ожиданий. Рекомендую.", "date": "29.06.2026", "base": true}, {"stars": 5, "text": "Отличный сервис, рекомендую на все сто.", "date": "24.06.2026", "base": true}, {"stars": 5, "text": "Всё быстро и честно, спасибо большое!", "date": "18.06.2026", "base": true}, {"stars": 5, "text": "Сделка за пару минут, всё супер. Рекомендую.", "date": "16.06.2026", "base": true}, {"stars": 5, "text": "Всё чётко, быстрая оплата, честные условия.", "date": "14.06.2026", "base": true}, {"stars": 5, "text": "Супер сервис, обмен закрыт моментально. Спасибо!", "date": "09.06.2026", "base": true}, {"stars": 5, "text": "Всё отлично, честно и без задержек. Рекомендую!", "date": "07.06.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта за минуту, я доволен.", "date": "05.06.2026", "base": true}, {"stars": 5, "text": "Всё супер, очень вежливый и честный. Спасибо!", "date": "04.06.2026", "base": true}, {"stars": 5, "text": "Быстро и надёжно, рекомендую всем.", "date": "01.06.2026", "base": true}, {"stars": 5, "text": "Всё чётко, сделка закрыта быстро. Супер!", "date": "28.05.2026", "base": true}, {"stars": 5, "text": "Прекрасный обмен, оплата моментальная. Спасибо!", "date": "27.05.2026", "base": true}, {"stars": 5, "text": "Всё супер, буду обращаться ещё. Рекомендую.", "date": "19.05.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта чисто, без обмана. Спасибо!", "date": "17.05.2026", "base": true}, {"stars": 5, "text": "Всё чётко, оплата мгновенная. Рекомендую!", "date": "16.05.2026", "base": true}, {"stars": 5, "text": "Отличная сделка, быстро и супер. Спасибо!", "date": "07.05.2026", "base": true}, {"stars": 5, "text": "Всё супер, никаких проблем не возникло.", "date": "05.05.2026", "base": true}, {"stars": 5, "text": "Идеально, обмен закрыт за пару минут. Рекомендую.", "date": "02.05.2026", "base": true}, {"stars": 5, "text": "Всё чётко, очень быстро и честно. Супер!", "date": "01.05.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта за минуту, всё супер. Рекомендую!", "date": "22.04.2026", "base": true}, {"stars": 5, "text": "Отлично, оплата мгновенная. Буду обращаться.", "date": "19.04.2026", "base": true}, {"stars": 5, "text": "Всё супер, честно и быстро. Спасибо большое!", "date": "17.04.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта без заминок. Рекомендую.", "date": "16.04.2026", "base": true}, {"stars": 5, "text": "Всё чётко, живое общение, моментальная оплата.", "date": "15.04.2026", "base": true}, {"stars": 5, "text": "Супер, обмен за минуту. Очень доволен!", "date": "05.04.2026", "base": true}, {"stars": 5, "text": "Всё быстро и честно, рекомендую. Спасибо!", "date": "30.03.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта идеально, оплата сразу.", "date": "28.03.2026", "base": true}, {"stars": 5, "text": "Всё чётко, буду обращаться ещё. Супер!", "date": "27.03.2026", "base": true}, {"stars": 5, "text": "Отличный сервис, обмен моментальный. Рекомендую.", "date": "24.03.2026", "base": true}, {"stars": 5, "text": "Всё супер, ни одной проблемы. Спасибо!", "date": "16.03.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта быстро, всё честно. Рекомендую.", "date": "13.03.2026", "base": true}, {"stars": 5, "text": "Всё чётко, оплата мгновенная. Супер!", "date": "11.03.2026", "base": true}, {"stars": 5, "text": "Идеальный опыт, обмен за пару минут. Спасибо!", "date": "09.03.2026", "base": true}, {"stars": 5, "text": "Всё супер, сделка закрыта моментально. Рекомендую.", "date": "08.03.2026", "base": true}, {"stars": 5, "text": "Быстро, вежливо, без обмана. Рекомендую!", "date": "05.03.2026", "base": true}, {"stars": 5, "text": "Всё чётко, обмен закрыт быстро. Спасибо!", "date": "04.03.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта супер быстро, я доволен.", "date": "03.03.2026", "base": true}, {"stars": 5, "text": "Всё супер, оплата сразу, без ожиданий.", "date": "02.03.2026", "base": true}, {"stars": 5, "text": "Прекрасно, всё чётко и моментально. Рекомендую.", "date": "28.02.2026", "base": true}, {"stars": 5, "text": "Всё отлично, сделка закрыта за минуту. Спасибо!", "date": "23.02.2026", "base": true}, {"stars": 5, "text": "Супер, обмен прошёл мгновенно. Рекомендую!", "date": "22.02.2026", "base": true}, {"stars": 5, "text": "Всё чётко, честный сервис. Буду обращаться.", "date": "15.02.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта за пару минут, без единой заминки. Супер!", "date": "11.02.2026", "base": true}, {"stars": 5, "text": "Всё супер, быстро и надёжно. Спасибо!", "date": "09.02.2026", "base": true}, {"stars": 5, "text": "Идеально, оплата моментальная. Рекомендую!", "date": "08.02.2026", "base": true}, {"stars": 5, "text": "Всё чётко, обмен закрыт моментально. Супер!", "date": "03.02.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта без задержек, очень доволен.", "date": "02.02.2026", "base": true}, {"stars": 5, "text": "Всё супер, честно и быстро. Рекомендую.", "date": "01.02.2026", "base": true}, {"stars": 5, "text": "Отлично, обмен закрыт за минуту. Спасибо!", "date": "30.01.2026", "base": true}, {"stars": 5, "text": "Всё чётко, никаких проблем. Супер!", "date": "29.01.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта быстро, оплата мгновенная. Рекомендую.", "date": "23.01.2026", "base": true}, {"stars": 5, "text": "Всё супер, живое общение, честные условия.", "date": "22.01.2026", "base": true}, {"stars": 5, "text": "Идеальный обмен, всё супер. Спасибо!", "date": "18.01.2026", "base": true}, {"stars": 5, "text": "Всё чётко, моментальная оплата. Рекомендую!", "date": "14.01.2026", "base": true}, {"stars": 5, "text": "Сделка закрыта супер быстро. Спасибо!", "date": "12.01.2026", "base": true}, {"stars": 5, "text": "Всё супер, обмен закрыт идеально. Рекомендую.", "date": "11.01.2026", "base": true}, {"stars": 5, "text": "Быстро и честно, всё супер. Спасибо!", "date": "09.01.2026", "base": true}, {"stars": 5, "text": "Всё чётко, сделка закрыта за минуту. Супер!", "date": "07.01.2026", "base": true}, {"stars": 5, "text": "Отличный сервис, оплата мгновенная. Рекомендую.", "date": "06.01.2026", "base": true}, {"stars": 4, "text": "Всё хорошо, но пришлось немного подождать. В целом доволен.", "date": "04.01.2026", "base": true}, {"stars": 4, "text": "Сделка прошла нормально, единственная задержка пару минут.", "date": "28.12.2025", "base": true}, {"stars": 4, "text": "Всё честно, но общение могло быть быстрее. Доволен.", "date": "26.12.2025", "base": true}, {"stars": 4, "text": "Хороший сервис, минус звезда за небольшое ожидание.", "date": "24.12.2025", "base": true}, {"stars": 4, "text": "Всё хорошо, оплата пришла с небольшой задержкой.", "date": "22.12.2025", "base": true}, {"stars": 4, "text": "В целом всё отлично, но был небольшой простой.", "date": "21.12.2025", "base": true}, {"stars": 4, "text": "Сделка прошла хорошо, мелких нюансов не избежать.", "date": "20.12.2025", "base": true}, {"stars": 4, "text": "Всё честно и быстро, но хотелось бы более живого общения.", "date": "18.12.2025", "base": true}, {"stars": 4, "text": "Нормально, всё закрыли, но не моментально.", "date": "17.12.2025", "base": true}, {"stars": 3, "text": "Средне: сделка закрылась, но ждал дольше, чем обещали.", "date": "16.12.2025", "base": true}, {"stars": 3, "text": "Всё в итоге честно, но процесс занял больше времени, чем планировал.", "date": "15.12.2025", "base": true}, {"stars": 3, "text": "Нормально, но были небольшие накладки по времени.", "date": "13.12.2025", "base": true}];
+var OWNER_PW = "675434";
+
+function load(k, d){ try{ var v = localStorage.getItem("taysi_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem("taysi_"+k, JSON.stringify(v)); }catch(e){} }
+
+var stats = load("stats", {deals:"500+", proofs:"405+", revcount:"128", rating:"4.9"});
+var userReviews = load("userReviews", []);   // одобренные отзывы
+var pending     = load("pending", []);       // на проверке
+var coop        = load("coop", []);          // заявки
+var hiddenBase  = load("hiddenBase", []);
+var ownerOK     = load("ownerOK", false);
+
+function allReviews(){ return userReviews.concat(BASE.filter(function(r){ return hiddenBase.indexOf(r.text)<0; })); }
+
+function renderStats(){
+  document.getElementById("bDeals").textContent = stats.deals;
+  document.getElementById("bProofs").textContent = stats.proofs;
+  document.getElementById("bRevCount").textContent = stats.revcount;
+  document.getElementById("bRating").textContent = stats.rating;
+  document.getElementById("nDeals").textContent = stats.deals;
+  document.getElementById("nProofs").textContent = stats.proofs;
+  document.getElementById("nRevCount").textContent = stats.revcount;
+  document.getElementById("nRating").textContent = stats.rating;
+}
+
+function showTab(t){
+  var secs = document.querySelectorAll(".section");
+  for(var i=0;i<secs.length;i++) secs[i].classList.remove("active");
+  document.getElementById("s-"+t).classList.add("active");
+  var tabs = document.querySelectorAll(".tab");
+  for(var j=0;j<tabs.length;j++) tabs[j].classList.remove("active");
+  var btn = document.querySelector('.tab[data-t="'+t+'"]');
+  if(btn) btn.classList.add("active");
+  window.scrollTo(0,0);
+  if(t==="reviews") renderPage();
+}
+
+/* ---- отзывы: страницы по 12 ---- */
+var perPage = 12, page = 0;
+function renderPage(){
+  var list = allReviews();
+  var pages = Math.ceil(list.length / perPage);
+  if(page >= pages) page = pages - 1;
+  if(page < 0) page = 0;
+  var el = document.getElementById("revList");
+  var html = "";
+  var start = page*perPage, end = Math.min(start+perPage, list.length);
+  for(var i=start;i<end;i++){
+    var r = list[i];
+    var s = ""; for(var k=0;k<5;k++) s += (k<r.stars) ? "★" : "☆";
+    html += '<div class="rev-card"><div class="rev-top"><span class="stars">'+s+'</span>' +
+            '<span class="chip">Проверенный отзыв</span>' +
+            '<span class="rev-date">'+r.date+'</span></div>' +
+            '<div class="rev-text">'+r.text.replace(/</g,"&lt;")+'</div></div>';
+  }
+  el.innerHTML = html || '<p class="muted">Пока нет отзывов.</p>';
+  document.getElementById("revCounter").textContent = "— всего " + list.length;
+  document.getElementById("pgInfo").textContent = (page+1) + " / " + pages;
+  document.getElementById("pgPrev").disabled = (page===0);
+  document.getElementById("pgNext").disabled = (page>=pages-1);
+}
+function prevPage(){ page--; renderPage(); }
+function nextPage(){ page++; renderPage(); }
+
+/* ---- форма отзыва ---- */
+var picked = 0;
+function pickStar(n){
+  picked = n;
+  var sp = document.getElementById("starPick").children;
+  for(var i=0;i<5;i++) sp[i].className = (i<n) ? "on" : "";
+}
+function submitReview(){
+  var t = document.getElementById("revText").value.trim();
+  var m = document.getElementById("revMsg");
+  if(!picked){ m.className="err-msg"; m.textContent="Выберите звёзды."; return; }
+  if(t.length < 10){ m.className="err-msg"; m.textContent="Отзыв слишком короткий."; return; }
+  var d = new Date();
+  pending.push({stars:picked, text:t, date:("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear(), base:false});
+  save("pending", pending);
+  document.getElementById("revText").value = "";
+  picked = 0; pickStar(0);
+  m.className="ok-msg"; m.textContent="Отзыв отправлен на проверку владельцу. Спасибо!";
+}
+
+/* ---- заявка на сотрудничество ---- */
+function submitCoop(){
+  var nick = document.getElementById("coopNick").value.trim();
+  var txt = document.getElementById("coopText").value.trim();
+  var m = document.getElementById("coopMsg");
+  if(nick.length<2 || txt.length<10){ m.className="err-msg"; m.textContent="Заполните ник и описание (минимум 10 символов)."; return; }
+  var d = new Date();
+  coop.push({nick:nick, text:txt, status:"На рассмотрении", reason:"",
+             date:("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear()});
+  save("coop", coop);
+  document.getElementById("coopNick").value=""; document.getElementById("coopText").value="";
+  m.className="ok-msg"; m.textContent="Заявка отправлена! Статус смотрите в разделе «Кабинет».";
+}
+
+/* ---- кабинет ---- */
+function openCabinet(){
+  var nick = document.getElementById("cabNick").value.trim().toLowerCase();
+  var out = document.getElementById("cabResult");
+  if(!nick){ out.innerHTML='<p class="err-msg">Введите ник.</p>'; return; }
+  var mine = coop.filter(function(c){ return c.nick.toLowerCase()===nick; });
+  if(!mine.length){ out.innerHTML='<p class="muted">Заявок с таким ником не найдено.</p>'; return; }
+  var html = "";
+  for(var i=0;i<mine.length;i++){
+    var c = mine[i];
+    html += '<div class="pending"><b>Заявка от '+c.date+'</b><br><span class="muted">'+c.text.replace(/</g,"&lt;")+'</span><br>' +
+            'Статус: <b style="color:'+(c.status==="Принята"?"var(--ok)":"var(--pink)")+'">'+c.status+'</b>' +
+            (c.reason ? '<br><span class="muted">Причина: '+c.reason.replace(/</g,"&lt;")+'</span>' : '') + '</div>';
+  }
+  out.innerHTML = html;
+}
+
+/* ---- вход владельца ---- */
+function openLogin(){
+  document.getElementById("loginModal").classList.add("open");
+  document.getElementById("loginMsg").textContent = "";
+  document.getElementById("pwInput").value = "";
+  setTimeout(function(){ document.getElementById("pwInput").focus(); }, 50);
+}
+function closeLogin(){ document.getElementById("loginModal").classList.remove("open"); }
+function tryLogin(){
+  var pw = document.getElementById("pwInput").value;
+  if(pw === OWNER_PW){
+    ownerOK = true; save("ownerOK", true);
+    closeLogin(); applyOwner();
+    showTab("panel");
+  } else {
+    document.getElementById("loginMsg").innerHTML = '<p class="err-msg">Неверный пароль. Попробуйте ещё раз.</p>';
+  }
+}
+function logoutOwner(){ ownerOK = false; save("ownerOK", false); applyOwner(); showTab("profile"); }
+function applyOwner(){
+  document.getElementById("panelTab").style.display = ownerOK ? "" : "none";
+  if(ownerOK){ renderPending(); renderCoop(); fillStats(); }
+}
+
+/* ---- панель ---- */
+function renderPending(){
+  var el = document.getElementById("pendingList");
+  if(!pending.length){ el.innerHTML = '<p class="muted">Новых отзывов нет.</p>'; return; }
+  var html = "";
+  for(var i=0;i<pending.length;i++){
+    var r = pending[i];
+    html += '<div class="pending"><span class="stars">'+"★★★★★".slice(0,r.stars)+'</span> <span class="muted">'+r.date+'</span><br>' +
+            r.text.replace(/</g,"&lt;") +
+            '<div class="act"><button class="btn-ok" onclick="approveReview('+i+')">Одобрить</button>' +
+            '<button class="btn-no" onclick="rejectReview('+i+')">Отклонить</button></div></div>';
+  }
+  el.innerHTML = html;
+}
+function approveReview(i){
+  userReviews.unshift(pending[i]);
+  save("userReviews", userReviews);
+  pending.splice(i,1); save("pending", pending);
+  stats.revcount = String(allReviews().length);
+  save("stats", stats); renderStats(); renderPending();
+}
+function rejectReview(i){ pending.splice(i,1); save("pending", pending); renderPending(); }
+
+function renderCoop(){
+  var el = document.getElementById("coopList");
+  if(!coop.length){ el.innerHTML = '<p class="muted">Заявок нет.</p>'; return; }
+  var html = "";
+  for(var i=0;i<coop.length;i++){
+    var c = coop[i];
+    html += '<div class="pending"><b>'+c.nick.replace(/</g,"&lt;")+'</b> <span class="muted">'+c.date+'</span><br>' +
+            '<span class="muted">'+c.text.replace(/</g,"&lt;")+'</span>' +
+            '<div class="act"><button class="btn-ok" onclick="acceptCoop('+i+')">Принять</button>' +
+            '<button class="btn-no" onclick="rejectCoop('+i+')">Отклонить</button></div></div>';
+  }
+  el.innerHTML = html;
+}
+function acceptCoop(i){ coop[i].status="Принята"; save("coop", coop); renderCoop(); }
+function rejectCoop(i){
+  var r = prompt("Причина отклонения (увидит пользователь):", "");
+  if(r===null) return;
+  coop[i].status="Отклонена"; coop[i].reason = r || "Не указана";
+  save("coop", coop); renderCoop();
+}
+
+function fillStats(){
+  document.getElementById("inDeals").value = stats.deals.replace("+","");
+  document.getElementById("inProofs").value = stats.proofs.replace("+","");
+  document.getElementById("inRevCount").value = stats.revcount;
+  document.getElementById("inRating").value = stats.rating;
+}
+function saveStats(){
+  var d = document.getElementById("inDeals").value.trim();
+  var p = document.getElementById("inProofs").value.trim();
+  var rc = document.getElementById("inRevCount").value.trim();
+  var rt = document.getElementById("inRating").value.trim();
+  if(d) stats.deals = d.replace(/\+/g,"")+"+";
+  if(p) stats.proofs = p.replace(/\+/g,"")+"+";
+  if(rc) stats.revcount = rc;
+  if(rt) stats.rating = rt;
+  save("stats", stats); renderStats();
+  document.getElementById("statsMsg").innerHTML = '<p class="ok-msg">Сохранено.</p>';
+}
+function hideBase(){
+  var n = parseInt(document.getElementById("hideNum").value, 10);
+  var m = document.getElementById("hideMsg");
+  if(!(n>=1 && n<=BASE.length)){ m.innerHTML='<p class="err-msg">Введите номер от 1 до '+BASE.length+'.</p>'; return; }
+  hiddenBase.push(BASE[n-1].text); save("hiddenBase", hiddenBase);
+  stats.revcount = String(allReviews().length);
+  save("stats", stats); renderStats();
+  m.innerHTML = '<p class="ok-msg">Отзыв №'+n+' скрыт.</p>';
+}
+
+renderStats();
+applyOwner();
+showTab("profile");
+</script>
+</body>
+</html>
